@@ -1,0 +1,1 @@
+web: gunicorn bookstore_manager.wsgi

@@ -1,0 +1,7 @@
+
+services:
+  - type: web
+    name: bookstore-manager
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn bookstore_manager.wsgi"

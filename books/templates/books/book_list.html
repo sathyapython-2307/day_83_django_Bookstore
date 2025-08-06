@@ -1,0 +1,24 @@
+
+<h1>Books</h1>
+<form method="get">
+    <input type="text" name="q" placeholder="Search...">
+    <select name="order">
+        <option value="title">Title</option>
+        <option value="price">Price</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+<ul>
+    {% for book in books %}
+        <li><a href="{{ book.pk }}/">{{ book.title }}</a></li>
+    {% endfor %}
+</ul>
+{% if is_paginated %}
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% endif %}
+    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% endif %}
+{% endif %}
